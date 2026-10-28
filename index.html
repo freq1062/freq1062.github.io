@@ -1,20 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-loading>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nrjrkoniw — personal site</title>
+    <title>Alex Min — personal site</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-CcRJ7Lc6.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CPVO9wm7.css">
+    <script type="module" crossorigin src="/assets/index-DazDrYz2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-NDfZX02q.css">
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      Boot curtain — a plain black screen, no ring.
+
+      The startup ring is drawn by <CircleToName> in the hero, centred on the
+      glyph box, so it fills and then deforms into the name. A static ring here
+      could not be aligned to that position (it depends on font metrics React
+      has not measured yet), and a misaligned second ring is exactly the bug
+      this replaced: the visitor saw one ring finish, then a different ring
+      appear somewhere else. So this node only holds the black background and
+      the scroll lock until React mounts and the real ring takes over.
+    -->
+    <div id="boot-loader" aria-hidden="true"></div>
+    <style>
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #000;
+      }
+      /*
+        Lock the page while the intro owns the screen: the site is mounted and
+        full height underneath, so without this you can scroll behind the
+        curtain. Keyed on an attribute rather than :has(#boot-loader) because
+        React REMOVES that static node on mount, which made :has() stop matching
+        the moment the real curtain took over — unlocking scroll during the slow
+        part of the load. `data-loading` is set here and cleared once the intro
+        has handed over.
+      */
+      html[data-loading] {
+        overflow: hidden;
+      }
+    </style>
+
   </body>
 </html>
