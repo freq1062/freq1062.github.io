@@ -1,4 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#111"/>
-  <text x="16" y="22" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#A78BFA" text-anchor="middle">~</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <radialGradient id="bg" cx="42%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#1d1934"/>
+      <stop offset="100%" stop-color="#08080f"/>
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="url(#bg)"/>
+  <g fill="none">
+  <line x1="23.05" y1="13.13" x2="10.69" y2="13.96" stroke="rgba(167,139,250,0.34)" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="17.15" y1="24.17" x2="10.69" y2="13.96" stroke="rgba(167,139,250,0.34)" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="23.05" y1="13.13" x2="17.15" y2="24.17" stroke="rgba(167,139,250,0.34)" stroke-width="1.15" stroke-linecap="round"/>
+  <line x1="14.85" y1="7.83" x2="10.69" y2="13.96" stroke="rgba(167,139,250,0.58)" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="8.95" y1="18.87" x2="10.69" y2="13.96" stroke="rgba(167,139,250,0.58)" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="23.05" y1="13.13" x2="14.85" y2="7.83" stroke="rgba(167,139,250,0.58)" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="8.95" y1="18.87" x2="17.15" y2="24.17" stroke="rgba(196,181,253,0.90)" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="23.05" y1="13.13" x2="21.31" y2="18.04" stroke="rgba(196,181,253,0.90)" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="17.15" y1="24.17" x2="21.31" y2="18.04" stroke="rgba(196,181,253,0.90)" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="8.95" y1="18.87" x2="14.85" y2="7.83" stroke="rgba(232,227,255,1)" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="14.85" y1="7.83" x2="21.31" y2="18.04" stroke="rgba(232,227,255,1)" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="8.95" y1="18.87" x2="21.31" y2="18.04" stroke="rgba(232,227,255,1)" stroke-width="1.85" stroke-linecap="round"/>
+  </g>
+  <circle cx="8.95" cy="18.87" r="1.0" fill="#F2EFFF"/>
+  <circle cx="21.31" cy="18.04" r="1.0" fill="#F2EFFF"/>
 </svg>
